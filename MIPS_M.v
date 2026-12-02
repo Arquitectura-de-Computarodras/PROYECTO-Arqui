@@ -31,7 +31,7 @@ module MIPS_M #(
     wire        branch;
     wire        mem_read;
     wire        mem_to_reg;
-    wire [1:0]  alu_op;
+    wire [2:0]  alu_op;
     wire        mem_write;
     wire        alu_src;
     wire        reg_write;
@@ -84,13 +84,62 @@ module MIPS_M #(
         .branch_taken ()
     );
 
-    // Instancias de modulos CRIS Y NAOMI
+    // Instancias de modulos NAOMI --------------<
     // control_unit u_control (...)
+    control_unit u_control (
+        .opcode     (opcode),
+        .reg_dst    (reg_dst),
+        .jump       (jump),
+        .branch     (branch),
+        .mem_read   (mem_read),
+        .mem_to_reg (mem_to_reg),
+        .alu_op     (alu_op),
+        .mem_write  (mem_write),
+        .alu_src    (alu_src),
+        .reg_write  (reg_write),
+        .ext_mode   (ext_mode)
+    );
+    
     // sign_extender u_sign_ext (...)
+    sign_extender u_sign_ext (
+        .imm_in   (imm16),
+        .ext_mode (ext_mode),
+        .imm_out  (ext_imm32)
+    );
+
+    mux2 #(.WIDTH(5)) u_mux_reg_dst (
+        .d0  (rt),
+        .d1  (rd),
+        .sel (reg_dst),
+        .y   (write_reg_addr)
+    );
+    
+    // data_memory u_dmem (...)
+    data_memory #(
+        .MEM_WORDS (256),
+        .INIT_FILE ("")
+    ) u_dmem (
+        .clk        (clk),
+        .mem_read   (mem_read),
+        .mem_write  (mem_write),
+        .addr       (alu_result),
+        .write_data (read_data2),
+        .read_data  (mem_read_data)
+    );
+
+    mux2 #(.WIDTH(32)) u_mux_mem_to_reg (
+        .d0  (alu_result),
+        .d1  (mem_read_data),
+        .sel (mem_to_reg),
+        .y   (write_back_data)
+    );
+    
+    // Instancias de modulos CRISTIAN --------------<
     // register_file u_regfile (...)
+    // mux2 #(.WIDTH(32)) u_mux_alu_src (...)
     // alu_control u_alu_ctrl (...)
     // alu_32 u_alu (...)
-    // data_memory u_dmem (...)
+
 
     assign pc_debug         = pc_current;
     assign instr_debug      = instruction;
