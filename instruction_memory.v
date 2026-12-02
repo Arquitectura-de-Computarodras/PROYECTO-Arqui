@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 
 module instruction_memory #(
     parameter MEM_WORDS = 256,
