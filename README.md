@@ -99,6 +99,7 @@ En el desarrollo del proyecto del procesador monociclo MIPS de 32 bits, se utili
 
 **Herramientas utilizadas** 
   - Asistente de IA conversacional: Gemini y ChatGPT
+    
 **Propósito del uso**
   - Se uso para la correccion de codigos de verilog
   - Para la creacion de la pagina web
