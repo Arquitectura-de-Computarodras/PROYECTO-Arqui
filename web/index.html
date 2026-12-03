@@ -127,14 +127,77 @@
       <p class="footnote">Estado actual: no se han aportado capturas ni una ejecución integral verificable. No se muestran PASS/FAIL ficticios. Cambia el estado en <code>js/report.js</code> solamente después de cotejar la forma de onda y el estado final.</p>
     </section>
 
-    <section class="section-shell" id="evidencias">
-      <div class="section-heading"><p class="eyebrow">07 · EVIDENCIA</p><h2>Evidencias de simulación · formas de onda explicadas</h2></div>
-      <div class="evidence-grid">
-        <article class="evidence-card"><h3>Recorrido completo · formato R</h3><figure class="media-frame zoomable" tabindex="0" role="button" aria-label="Ampliar evidencia de formato R" data-zoom><img src="assets/placeholder.svg" alt="Captura ModelSim para formato R pendiente"><figcaption>Captura ModelSim — formato R pendiente.</figcaption></figure><p><strong>Señales a explicar:</strong> clk, reset, PC, instrucción, rs/rt/rd, lectura de registros, ALUControl, resultado y write-back.</p><p><strong>Comparación:</strong> esperado vs. obtenido por registrar.</p></article>
-        <article class="evidence-card"><h3>Recorrido completo · formato I</h3><figure class="media-frame zoomable" tabindex="0" role="button" aria-label="Ampliar evidencia de formato I" data-zoom><img src="assets/placeholder.svg" alt="Captura ModelSim para formato I pendiente"><figcaption>Captura ModelSim — formato I pendiente.</figcaption></figure><p><strong>Señales a explicar:</strong> inmediato de entrada/extendido, ExtMode, ALUSrc, MemRead/MemWrite, dirección, dato y registro destino.</p><p><strong>Comparación:</strong> esperado vs. obtenido por registrar.</p></article>
-        <article class="evidence-card"><h3>Recorrido completo · formato J</h3><figure class="media-frame zoomable" tabindex="0" role="button" aria-label="Ampliar evidencia de formato J" data-zoom><img src="assets/placeholder.svg" alt="Captura ModelSim para formato J pendiente"><figcaption>Captura ModelSim — formato J pendiente.</figcaption></figure><p><strong>Señales a explicar:</strong> PC+4, jump, índice de 26 bits, destino concatenado y PC siguiente.</p><p><strong>Comparación:</strong> destino esperado vs. observado por registrar.</p></article>
-      </div>
-    </section>
+    
+<section class="section-shell" id="evidencias">
+  <div class="section-heading">
+    <p class="eyebrow">07 · EVIDENCIA</p>
+    <h2>Evidencias de simulación y arquitectura MIPS</h2>
+  </div>
+
+  <div class="evidence-grid">
+
+    <article class="evidence-card">
+      <h3>Integración de 13 instrucciones MIPS</h3>
+      <figure class="media-frame zoomable" tabindex="0" role="button"
+        aria-label="Ampliar evidencia de integración MIPS" data-zoom>
+        <img src="assets/INTEGRACIÓN_13_INSTRUCCIONES_MIPS_DE_32_Bits.jpg.jpeg"
+          alt="Integración de 13 instrucciones MIPS de 32 bits"
+          loading="lazy">
+        <figcaption>Integración de las 13 instrucciones MIPS de 32 bits.</figcaption>
+      </figure>
+      <p><strong>Objetivo:</strong> documentar la integración general del procesador y el funcionamiento conjunto de sus instrucciones.</p>
+    </article>
+
+    <article class="evidence-card">
+      <h3>Testbench · Formato I</h3>
+      <figure class="media-frame zoomable" tabindex="0" role="button"
+        aria-label="Ampliar evidencia del formato I" data-zoom>
+        <img src="assets/tb_naomi_tipo_i.jpg.png"
+          alt="Testbench del formato I"
+          loading="lazy">
+        <figcaption>Captura del testbench correspondiente al formato I.</figcaption>
+      </figure>
+      <p><strong>Objetivo:</strong> documentar las pruebas de instrucciones con operandos inmediatos.</p>
+    </article>
+
+    <article class="evidence-card">
+      <h3>Banco de registros</h3>
+      <figure class="media-frame zoomable" tabindex="0" role="button"
+        aria-label="Ampliar evidencia del banco de registros" data-zoom>
+        <img src="assets/tb_BancoRegistro.jpg.jpeg"
+          alt="Testbench del banco de registros"
+          loading="lazy">
+        <figcaption>Captura del banco de registros.</figcaption>
+      </figure>
+      <p><strong>Objetivo:</strong> documentar las pruebas de lectura y escritura de registros.</p>
+    </article>
+
+    <article class="evidence-card">
+      <h3>ALU de 32 bits</h3>
+      <figure class="media-frame zoomable" tabindex="0" role="button"
+        aria-label="Ampliar evidencia de la ALU" data-zoom>
+        <img src="assets/ALU_de_32_bits_1.jpg"
+          alt="Implementación de la ALU de 32 bits"
+          loading="lazy">
+        <figcaption>Implementación de la unidad aritmético-lógica.</figcaption>
+      </figure>
+      <p><strong>Objetivo:</strong> documentar el módulo encargado de realizar operaciones aritméticas y lógicas.</p>
+    </article>
+
+    <article class="evidence-card">
+      <h3>Unidad de control de la ALU</h3>
+      <figure class="media-frame zoomable" tabindex="0" role="button"
+        aria-label="Ampliar evidencia de ALU Control" data-zoom>
+        <img src="assets/ALU_Control_1.jpg"
+          alt="Unidad de control de la ALU"
+          loading="lazy">
+        <figcaption>Captura del módulo ALU Control.</figcaption>
+      </figure>
+      <p><strong>Objetivo:</strong> documentar la generación de señales de control para las operaciones de la ALU.</p>
+    </article>
+
+  </div>
+</section>
 
     <section class="section-shell" id="reproduccion">
       <div class="section-heading"><p class="eyebrow">08 · REPRODUCIBILIDAD</p><h2>Guía de reproducción técnica</h2></div>
