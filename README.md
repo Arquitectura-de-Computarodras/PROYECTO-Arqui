@@ -52,17 +52,20 @@ El diseño debe integrar todos los bloques del datapath monociclo de 32 bits y m
 
 ## Evidencias de simulacion
 **ALU de 32 bits**
+
 <img width="577" height="265" alt="WhatsApp Image 2026-12-02 at 8 47 35 PM" src="https://github.com/user-attachments/assets/46247a3c-36fb-49b9-9c6b-695c595bc1a0" />
 
 <img width="1241" height="564" alt="WhatsApp Image 2026-12-02 at 8 47 35 PM (1)" src="https://github.com/user-attachments/assets/0e81d242-397b-483d-8828-74fb35574146" />
 
 
 **ALU Control**
+
 <img width="1284" height="503" alt="WhatsApp Image 2026-12-02 at 8 48 55 PM (1)" src="https://github.com/user-attachments/assets/f917d254-5a25-43bc-8076-171af346bf23" />
 
 <img width="549" height="292" alt="WhatsApp Image 2026-12-02 at 8 48 55 PM" src="https://github.com/user-attachments/assets/d6a8d20e-f403-43fd-9149-4d28f3a39afe" />
 
 **Mux3**
+
 <img width="393" height="251" alt="WhatsApp Image 2026-12-02 at 8 50 08 PM" src="https://github.com/user-attachments/assets/e1a83a39-9a0f-491c-968b-f3ca246dbfbd" />
 
 <img width="1288" height="529" alt="WhatsApp Image 2026-12-02 at 8 50 09 PM" src="https://github.com/user-attachments/assets/90692f12-370f-44c9-8910-148250a44a86" />
@@ -74,16 +77,19 @@ El diseño debe integrar todos los bloques del datapath monociclo de 32 bits y m
 <img width="1295" height="529" alt="WhatsApp Image 2026-12-02 at 8 50 09 PM (3)" src="https://github.com/user-attachments/assets/0b525d95-dcd6-4919-a1a8-995104575e7c" />
 
 **tb_BancoRegistro**
+
 <img width="408" height="248" alt="WhatsApp Image 2026-12-02 at 8 52 32 PM" src="https://github.com/user-attachments/assets/101c6dc4-b841-4c1d-9afd-da6a66cdf773" />
 
 <img width="1529" height="529" alt="WhatsApp Image 2026-12-02 at 8 52 32 PM (1)" src="https://github.com/user-attachments/assets/6be3b561-a7ba-4b18-b22d-96d831be58fe" />
 
 **Datapath Monociclo MIPS de 32 bits**
+
 <img width="697" height="440" alt="WhatsApp Image 2026-12-02 at 8 54 06 PM (1)" src="https://github.com/user-attachments/assets/650d9f93-8d38-4476-9646-a0be0e3604e9" />
 
 <img width="1454" height="532" alt="WhatsApp Image 2026-12-02 at 8 54 06 PM" src="https://github.com/user-attachments/assets/27844e75-7b49-4213-9133-ad8c27b46a35" />
 
 **INTEGRACIÓN 13 INSTRUCCIONES MIPS DE 32 Bits**
+
 <img width="1457" height="482" alt="WhatsApp Image 2026-12-02 at 8 55 42 PM" src="https://github.com/user-attachments/assets/9fc31037-eb21-4b52-93e6-285cd4ef9821" />
 
 <img width="702" height="442" alt="WhatsApp Image 2026-12-02 at 8 55 43 PM" src="https://github.com/user-attachments/assets/69a1c614-8cf1-440a-8531-bda6d567afeb" />
