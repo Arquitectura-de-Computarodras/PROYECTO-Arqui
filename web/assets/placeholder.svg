@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420">
+  <rect width="1200" height="420" fill="#f4f4f4"/>
+  <rect x="28" y="28" width="1144" height="364" fill="none" stroke="#999" stroke-width="2" stroke-dasharray="10 8"/>
+  <g fill="#555" font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="600" y="190" font-size="30">ESPACIO PARA MATERIAL DEL EQUIPO</text>
+    <text x="600" y="235" font-size="20">Reemplazar este recurso por diagrama, captura o imagen bibliográfica</text>
+  </g>
+</svg>
