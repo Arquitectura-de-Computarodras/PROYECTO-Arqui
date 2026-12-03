@@ -95,6 +95,7 @@ El diseño debe integrar todos los bloques del datapath monociclo de 32 bits y m
 <img width="702" height="442" alt="WhatsApp Image 2026-12-02 at 8 55 43 PM" src="https://github.com/user-attachments/assets/69a1c614-8cf1-440a-8531-bda6d567afeb" />
 
 **tb_tipo_i**
+
 <img width="905" height="476" alt="tb_naomi_tipo_i jpg" src="https://github.com/user-attachments/assets/91511535-0a57-48cc-b88c-2bd2f9a3253e" />
 
 
