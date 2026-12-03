@@ -135,11 +135,65 @@ module MIPS_M #(
     );
     
     // Instancias de modulos CRISTIAN --------------<
-    // register_file u_regfile (...)
-    // mux2 #(.WIDTH(32)) u_mux_alu_src (...)
-    // alu_control u_alu_ctrl (...)
-    // alu_32 u_alu (...)
+    BancoRegistros u_regfile (
+        .clk        (clk),
+        .RegWrite   (reg_write),
+        .ReadReg1   (rs),
+        .ReadReg2   (rt),
+        .WriteReg   (write_reg_addr),
+        .WriteData  (write_back_data),
+        .ReadData1  (read_data1),
+        .ReadData2  (read_data2)
+    );
 
+    Mux3 u_mux_alu_src (
+        .ReadData2  (read_data2),
+        .Immediate  (ext_imm32),
+        .ALUSrc     (alu_src),
+        .MuxResult  (alu_b_input)
+    );
+
+    reg  [1:0] alu_op_2b;
+    reg  [5:0] funct_for_alu_ctrl;
+    always @(*) begin
+        alu_op_2b          = 2'b00;
+        funct_for_alu_ctrl = funct;
+        case (alu_op)
+            3'b000: alu_op_2b = 2'b00; // suma
+            3'b001: alu_op_2b = 2'b01; // resta / beq
+            3'b010: begin              // Tipo R
+                alu_op_2b          = 2'b10;
+                funct_for_alu_ctrl = funct;
+            end
+            3'b011: begin              // andi -> fuerza AND en ALUControl
+                alu_op_2b          = 2'b10;
+                funct_for_alu_ctrl = 6'b100100;
+            end
+            3'b100: begin              // ori -> fuerza OR en ALUControl
+                alu_op_2b          = 2'b10;
+                funct_for_alu_ctrl = 6'b100101;
+            end
+            3'b101: begin              // slti -> fuerza SLT en ALUControl
+                alu_op_2b          = 2'b10;
+                funct_for_alu_ctrl = 6'b101010;
+            end
+            default: alu_op_2b = 2'b00;
+        endcase
+    end
+
+    ALUControl u_alu_ctrl (
+        .ALUOp      (alu_op_2b),
+        .funct      (funct_for_alu_ctrl),
+        .ALUControl (alu_control)
+    );
+
+    ALU u_alu (
+        .A          (read_data1),
+        .B          (alu_b_input),
+        .ALUControl (alu_control),
+        .Result     (alu_result),
+        .Zero       (alu_zero)
+    );
 
     assign pc_debug         = pc_current;
     assign instr_debug      = instruction;
