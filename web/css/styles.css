@@ -126,3 +126,63 @@ td .binary { display: block; margin-top: 5px; color: var(--muted); font-size: .6
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Vector Flourish · Frutiger Metro palette */
+:root {
+  --ink: #302B27;
+  --muted: #756B61;
+  --line: #E6DCCF;
+  --line-soft: #EEE7DE;
+  --surface: #F2E8D7;
+  --surface-2: #F9F6F1;
+  --white: #FFFFFF;
+  --cream: #F9F6F1;
+  --vanilla: #F2E8D7;
+  --lime: #B2B558;
+  --lemon: #F6AF35;
+  --pink-grapefruit: #DF6D81;
+  --raspberry: #BC274F;
+  --content: 1180px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+body { background: var(--cream); color: var(--ink); }
+.site-header { border-bottom: 1px solid rgba(188,39,79,.14); background: rgba(249,246,241,.92); backdrop-filter: blur(16px); }
+.wordmark { color: var(--raspberry); }
+.site-nav a { color: #62584F; }
+.site-nav a:hover, .site-nav a:focus-visible { color: var(--raspberry); }
+.section-shell { border-bottom: 1px solid rgba(178,181,88,.28); }
+.hero { position: relative; isolation: isolate; overflow: hidden; border: 1px solid rgba(178,181,88,.35); border-radius: 28px; margin-top: 24px; margin-bottom: 18px; background: radial-gradient(circle at 90% 12%, rgba(246,175,53,.26), transparent 24%), radial-gradient(circle at 70% 85%, rgba(223,109,129,.16), transparent 28%), linear-gradient(128deg, #F2E8D7 0%, #F9F6F1 52%, #E9EDC8 100%); }
+.hero::after { content: ""; position: absolute; z-index: -1; width: 260px; height: 260px; right: -70px; top: -95px; border-radius: 50%; border: 1px solid rgba(178,181,88,.32); box-shadow: 0 0 0 22px rgba(255,255,255,.18), 0 0 0 48px rgba(178,181,88,.08); }
+h1 { color: #302B27; }
+.eyebrow { color: var(--raspberry); }
+.team-member, .metric, .info-card, .evidence-card, .prose-panel, .note-panel, .filter-panel { border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.88); box-shadow: 0 8px 24px rgba(72,54,35,.045); }
+.team-member { background: rgba(255,255,255,.74); }
+.metric:nth-child(2n) { background: #F2E8D7; }
+.metric:nth-child(3n) { background: #F6F1D9; }
+.metric strong { color: var(--raspberry); }
+.button { border: 1px solid var(--raspberry); border-radius: 999px; background: var(--raspberry); color: white; box-shadow: 0 8px 18px rgba(188,39,79,.16); }
+.button:hover { background: #9F1F42; color: white; }
+.info-card h3, .evidence-card h3, .prose-panel h3 { color: #493B32; }
+.media-frame { border: 1px solid #E5D8C6; border-radius: 18px; background: linear-gradient(135deg, #F2E8D7, #F9F6F1); }
+.media-frame img { border-radius: 10px; background: #EEF4E8; }
+.bus-list span { border-color: #DAD7B4; border-radius: 999px; background: #F4F3E3; }
+.bus-list span:nth-child(2n) { background: #FFF0D5; border-color: #F3D49A; }
+.table-wrap { border-color: var(--line); border-radius: 16px; background: #fff; }
+thead th { background: #E9EDC8; color: #45452C; }
+tbody tr:hover { background: #FFF8ED; }
+.pill { border-radius: 999px; }
+.pill.pending { background: #FFF0D5; color: #7A5518; border-color: #F1D18F; }
+.pill.pass { background: #E9EDC8; color: #4B5520; border-color: #B2B558; }
+.pill.fail { background: #FBE4E6; color: #8D203C; border-color: #DF6D81; }
+.note-panel { background: #FFF0D5; border-color: #F6AF35; }
+.filter-panel { background: #F2E8D7; }
+input[type="search"], select { border-color: #D8CABB; border-radius: 10px; background: #FFFEFC; }
+input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid rgba(188,39,79,.45); outline-offset: 2px; }
+.file-tree { border-color: var(--line); border-radius: 14px; background: #F2E8D7; }
+.site-footer { color: #756B61; }
+.site-footer a { color: var(--raspberry); }
+.image-dialog { border-radius: 18px; }
+@media (max-width: 620px) {
+  .hero { margin: 12px 12px 0; border-radius: 20px; }
+  .section-shell { padding-top: 48px; padding-bottom: 48px; }
+}
