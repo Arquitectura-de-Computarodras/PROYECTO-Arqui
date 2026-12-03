@@ -1,6 +1,7 @@
 # NEURODIVERGENTES — Simulación y Analisis
 
 Reporte técnico final de **Arquitectura de Computadoras — Informática 2026B**.
+Video: https://canva.link/vfcb0uzy10j4csv
 
 ## Equipo
 - Naomi Manzo Hernández
