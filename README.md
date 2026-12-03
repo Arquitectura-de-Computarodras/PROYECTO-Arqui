@@ -94,6 +94,10 @@ El diseño debe integrar todos los bloques del datapath monociclo de 32 bits y m
 
 <img width="702" height="442" alt="WhatsApp Image 2026-12-02 at 8 55 43 PM" src="https://github.com/user-attachments/assets/69a1c614-8cf1-440a-8531-bda6d567afeb" />
 
+**tb_tipo_i**
+<img width="905" height="476" alt="tb_naomi_tipo_i jpg" src="https://github.com/user-attachments/assets/91511535-0a57-48cc-b88c-2bd2f9a3253e" />
+
+
 ## Declaracion de IA 
 En el desarrollo del proyecto del procesador monociclo MIPS de 32 bits, se utilizó apoyo de herramientas de Inteligencia Artificial bajo supervisión técnica y verificación humana directa.
 
@@ -104,9 +108,10 @@ En el desarrollo del proyecto del procesador monociclo MIPS de 32 bits, se utili
   - Se uso para la correccion de codigos de verilog
   - Para la creacion de la pagina web
 
-## Concluciones individuales 
+## Concluciones individuales :)
 
 **Naomi Manzo Hernández:**
+Al desarrollar mi parte del procesador MIPS monociclo que consistió en la Unidad de Control, el extensor de inmediatos, la memoria de datos y los multiplexores entendí mucho mejor cómo se coordinan todas las señales para que cada instrucción tome el camino correcto. Un detalle clave que aprendí en la práctica fue el manejo de los inmediatos de 16 a 32 bits: no todas las instrucciones Tipo I se extienden igual, ya que addi, slti, lw y sw requieren extensión de signo para respetar los números negativos, mientras que andi y ori deben rellenarse con ceros mediante la señal ext_mode. Además, configurar la memoria de datos alineada a 4 bytes y validar mis bloques por separado con mi propio testbench (tb_naomi_tipo_i.v) antes de conectarlos en MIPS_M.v me permitió comprobar sin errores las lecturas, escrituras y selección de registros sin tener que esperar a que todo el procesador estuviera armado.
 
 **Valeria Lorena Martinez Lara:** Al desarollar este proyecto e integrar y validar el datapath monociclo MIPS de 32 bits unió la teoría con la práctica hardware. Como responsable de la lógica de flujo y saltos (PC, PC + 4, memoria de instrucciones, Shift Left 2, Branch & Zero, multiplexores de salto y destino j), el ensamble Top (MIPS_Monociclo.v), la documentación comprobé cómo el control y el alineamiento a 4 bytes rigen cada ciclo. Las simulaciones (beq tomado/no tomado, j y recorrido R–I–J) confirmaron la precisión del direccionamiento (PC[31:2] / PC / 4, desplazamiento por 4 en saltos condicionales y concatenación de (PC + 4)[31:28], índice de 26 bits y dos ceros en j, sin ranura de retardo). Documentarlo en la web/repositorio y el video permitió mostrar el sistema completo de forma clara y verificable.
 
