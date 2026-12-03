@@ -23,3 +23,12 @@ El sitio documenta el datapath, módulos Verilog, tabla de control, vectores cod
 4. `tb_flujo_rij.v` imprime PC, instrucción y resultado ALU, pero no incluye assertions integrales de memoria, registros ni PC destino.
 
 Completar los recursos pendientes, fijar la precarga del testbench y registrar la versión de ModelSim antes de publicar resultados de simulación.
+
+
+## Vercel
+
+Se creó el proyecto `proyecto-arqui-reporte-mips` en el equipo Vercel y se publicó un despliegue de producción en:
+
+- https://proyecto-arqui-reporte-mips.vercel.app
+
+La publicación manual está lista. La conexión Git automática no se pudo habilitar desde la sesión: Vercel no reportó ninguna namespace GitHub disponible y solicitó añadir una **Login Connection** de GitHub. Para activar auto-deploy con cada commit en `main`, vincula la cuenta GitHub en Vercel y conecta el repositorio `Arquitectura-de-Computarodras/PROYECTO_Arqui` al proyecto; conserva **Root Directory = web**.
