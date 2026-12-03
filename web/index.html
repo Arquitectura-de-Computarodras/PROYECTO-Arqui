@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Reporte técnico final 2026B: simulación y análisis del datapath monociclo MIPS de 32 bits.">
+  <title>Datapath monociclo MIPS de 32 bits · 2026B</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/report.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="#inicio" aria-label="Inicio del reporte">ARQUITECTURA · 2026B</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Secciones</button>
+      <nav id="site-nav" class="site-nav" aria-label="Navegación principal">
+        <a href="#objetivo">Objetivo</a><a href="#arquitectura">Datapath</a><a href="#modulos">Módulos</a>
+        <a href="#control">Control</a><a href="#validacion">Validación</a><a href="#evidencias">Evidencias</a>
+        <a href="#reproduccion">Reproducción</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero section-shell" id="inicio">
+      <p class="eyebrow">REPORTE TÉCNICO FINAL · INFORMÁTICA · 2026B</p>
+      <h1>Simulación y análisis del datapath monociclo MIPS de 32 bits</h1>
+      <p class="lead">Arquitectura de Computadoras — Informática 2026B</p>
+      <div class="team-grid">
+        <div class="team-member"><span class="field-label">Integrante 01</span><strong>Naomi Manzo Hernández</strong></div>
+        <div class="team-member"><span class="field-label">Integrante 02</span><strong>[Nombre completo pendiente]</strong></div>
+        <div class="team-member"><span class="field-label">Integrante 03</span><strong>[Nombre completo pendiente]</strong></div>
+      </div>
+      <div class="hero-actions">
+        <a class="button" href="https://github.com/Arquitectura-de-Computarodras/PROYECTO_Arqui" target="_blank" rel="noreferrer">Abrir repositorio en GitHub ↗</a>
+        <span class="status-note">Reporte en construcción · resultados de simulación por documentar</span>
+      </div>
+    </section>
+
+    <section class="section-shell" id="objetivo">
+      <div class="section-heading"><p class="eyebrow">01 · PLANTEAMIENTO</p><h2>Objetivo y alcance</h2></div>
+      <div class="prose-panel">
+        <p>El proyecto integra un datapath monociclo MIPS de 32 bits en Verilog. La ruta de datos contempla el contador de programa, memoria de instrucciones, banco de registros, ALU, memorias, multiplexores, extensión de inmediatos y generación del siguiente PC. El objetivo académico es explicar y validar las 13 instrucciones requeridas —cinco de formato R, siete de formato I y una de formato J— en las que cada instrucción completa su recorrido en un ciclo de reloj.</p>
+        <p>El alcance documentado se contrasta con los módulos presentes en el repositorio. La lógica de salto/branch se instancia desde <code>MIPS_M.v</code>, pero su archivo fuente no aparece en la raíz consultada; tampoco está el archivo de programa <code>programa_rij.hex</code>. Por ello, esta página separa la ruta esperada del datapath de los resultados realmente observados y no declara la simulación integral como aprobada.</p>
+      </div>
+      <div class="metrics-grid">
+        <article class="metric"><strong>32</strong><span>bits por palabra de datos</span></article>
+        <article class="metric"><strong>13</strong><span>instrucciones obligatorias</span></article>
+        <article class="metric"><strong>1</strong><span>ciclo por instrucción (modelo objetivo)</span></article>
+        <article class="metric"><strong>3</strong><span>formatos: R, I y J</span></article>
+      </div>
+    </section>
+
+    <section class="section-shell" id="arquitectura">
+      <div class="section-heading"><p class="eyebrow">02 · VISTA GENERAL</p><h2>Diagrama de la arquitectura implementada</h2></div>
+      <p class="section-intro">Sustituir el contenedor por el diagrama original del equipo. La figura deberá identificar los módulos reales, buses, anchos de campo y señales de control; la imagen se puede ampliar al seleccionarla.</p>
+      <figure class="media-frame zoomable" tabindex="0" role="button" aria-label="Ampliar diagrama de arquitectura" data-zoom>
+        <img src="assets/placeholder.svg" alt="Espacio reservado para el diagrama de arquitectura MIPS">
+        <figcaption><strong>Figura 1.</strong> Datapath monociclo MIPS de 32 bits — imagen pendiente de insertar.</figcaption>
+      </figure>
+      <div class="bus-list" aria-label="Anchos que deben aparecer en el diagrama">
+        <span>Instrucción / datos <code>[31:0]</code></span><span>Opcode / funct <code>[5:0]</code></span>
+        <span>Registros <code>[4:0]</code></span><span>Inmediato <code>[15:0]</code></span><span>Índice jump <code>[25:0]</code></span>
+      </div>
+    </section>
+
+    <section class="section-shell" id="modulos">
+      <div class="section-heading"><p class="eyebrow">03 · COMPONENTES</p><h2>Explicación de módulos y unidad de control</h2></div>
+      <div class="cards-grid">
+        <article class="info-card"><h3>Contador de Programa (PC)</h3><p>Registro de 32 bits que conserva la dirección de la instrucción. En <code>pc.v</code>, el reset asíncrono pone <code>pc_out</code> en <code>0x00000000</code>; en el flanco activo carga <code>pc_next</code>.</p><p class="code-line">pc_current · pc_next · clk · rst</p></article>
+        <article class="info-card"><h3>Memoria de Instrucciones</h3><p>ROM de 256 palabras de 32 bits. Inicializa sus posiciones en cero y permite precarga mediante <code>$readmemh</code>. La dirección de palabra es <code>addr[31:2]</code>, equivalente a <code>PC / 4</code>.</p><p class="code-line">instruction_memory.v · INIT_FILE</p></article>
+        <article class="info-card"><h3>Banco de 32 registros</h3><p>Treinta y dos registros de 32 bits con dos puertos de lectura combinacional y escritura síncrona. <code>$zero</code> devuelve siempre cero y descarta escrituras cuando <code>WriteReg == 0</code>. El resto no se precarga en el módulo actual.</p><p class="code-line">BancoRegistros.v · ReadReg1/2 · WriteReg</p></article>
+        <article class="info-card"><h3>ALU de 32 bits</h3><p>Ejecuta suma, resta, comparación signed menor que, OR y AND. La salida <code>Zero</code> se activa cuando el resultado es cero; esta señal participa en la decisión de <code>beq</code>.</p><p class="code-line">ALU.v · Result[31:0] · Zero</p></article>
+        <article class="info-card"><h3>Control de ALU</h3><p>Traduce <code>ALUOp</code> y <code>funct</code> a una operación de cuatro bits: ADD <code>0010</code>, SUB <code>0110</code>, SLT <code>0111</code>, OR <code>0001</code> y AND <code>0000</code>.</p><p class="code-line">ALUControl.v</p></article>
+        <article class="info-card"><h3>Unidad de Control Principal</h3><p>Decodifica <code>opcode</code> y genera RegDst, Jump, Branch, MemRead, MemToReg, ALUOp, MemWrite, ALUSrc, RegWrite y ExtMode. Los valores por defecto son cero para evitar latches.</p><p class="code-line">control_unit.v</p></article>
+        <article class="info-card"><h3>Memoria de Datos</h3><p>RAM de 256 palabras de 32 bits. La lectura es combinacional y la escritura ocurre en el flanco ascendente. La selección actual usa <code>addr[9:2]</code>; <code>INIT_FILE</code> está vacío en la instancia de <code>MIPS_M</code>.</p><p class="code-line">data_memory.v · mem_read · mem_write</p></article>
+        <article class="info-card"><h3>Multiplexores</h3><p>Seleccionan el registro destino (rt/rd), el segundo operando de ALU (registro/inmediato) y el dato de write-back (resultado ALU/dato leído). Las decisiones dependen de RegDst, ALUSrc y MemToReg.</p><p class="code-line">mux2.v · Mux3.v</p></article>
+        <article class="info-card"><h3>Extensor de inmediatos</h3><p><code>ext_mode=0</code> replica el bit 15 para extensión con signo: <code>addi</code>, <code>slti</code>, <code>lw</code> y <code>sw</code>. <code>ext_mode=1</code> rellena con ceros para <code>andi</code> y <code>ori</code>.</p><p class="code-line">sign_extender.v · imm[15:0] → [31:0]</p></article>
+        <article class="info-card"><h3>Lógica del siguiente PC</h3><p>Debe elegir entre secuencia normal, destino de branch y destino de jump. <code>MIPS_M.v</code> instancia <code>jump_branch_logic</code>, pero ese módulo no está en los archivos visibles del repositorio; se requiere incorporarlo y verificarlo.</p><p class="code-line">jump_branch_logic.v · pendiente</p></article>
+      </div>
+    </section>
+
+    <section class="section-shell" id="control">
+      <div class="section-heading"><p class="eyebrow">04 · DECODIFICACIÓN</p><h2>Tabla de verdad de la unidad de control</h2></div>
+      <p class="section-intro">Señales expresadas en el orden: RegDst, Jump, Branch, MemRead, MemToReg, ALUOp, MemWrite, ALUSrc, RegWrite, ExtMode. Las operaciones R comparten señales principales; <code>funct</code> determina la operación interna de la ALU.</p>
+      <div class="table-tools"><label for="controlSearch">Buscar opcode, funct o instrucción</label><input id="controlSearch" type="search" placeholder="Ej. 001000, addi, 100000"></div>
+      <div class="table-wrap"><table id="controlTable">
+        <thead><tr><th>Formato / instrucción</th><th>Opcode</th><th>Funct</th><th>Señales de control</th><th>ALUControl</th><th>Camino de datos activo</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </section>
+
+    <section class="section-shell" id="memorias">
+      <div class="section-heading"><p class="eyebrow">05 · DIRECCIONAMIENTO</p><h2>Organización y precarga de memorias y siguiente PC</h2></div>
+      <div class="prose-panel">
+        <h3>Precarga y alineación</h3>
+        <p>La ROM se dimensiona a 256 palabras × 32 bits, se limpia a cero y luego carga el archivo configurado en el parámetro <code>INIT_FILE</code> (por defecto <code>programa_rij.hex</code>). La lectura usa <code>rom[addr[31:2]]</code>, es decir, indexación por palabra <code>PC / 4</code>. Para direcciones válidas de la ROM debe respetarse el rango de índice disponible.</p>
+        <p>La RAM de datos también tiene 256 palabras × 32 bits, se inicializa en cero y puede leer un archivo opcional. En la instancia superior su <code>INIT_FILE</code> está vacío. El índice utilizado es <code>addr[9:2]</code> (dirección de byte desplazada dos bits). El datapath debe producir direcciones alineadas a cuatro bytes para <code>lw</code>/<code>sw</code>; el módulo actual no genera una excepción por desalineación y descarta los dos bits bajos al indexar.</p>
+        <h3>Cálculo de direcciones</h3>
+        <ul>
+          <li><strong>Secuencia:</strong> <code>PC + 4</code>, implementado en <code>pc_add4.v</code>.</li>
+          <li><strong>lw / sw:</strong> dirección efectiva = registro base + inmediato de 16 bits extendido con signo; el resultado debe ser múltiplo de cuatro.</li>
+          <li><strong>beq:</strong> comparar registros mediante resta; si <code>Branch AND Zero</code> es verdadero, el siguiente PC es <code>PC + 4 + (signext(inmediato) &lt;&lt; 2)</code>; de lo contrario, <code>PC + 4</code>.</li>
+          <li><strong>j:</strong> <code>{PC+4[31:28], index[25:0], 2'b00}</code>. El modelo descrito no incorpora ranura de retardo.</li>
+        </ul>
+      </div>
+      <div class="note-panel"><strong>Nota de integración:</strong> la ecuación de branch/jump documenta el comportamiento esperado del datapath MIPS. Su ejecución no puede darse por verificada mientras falte el fuente <code>jump_branch_logic.v</code>.</div>
+    </section>
+
+    <section class="section-shell" id="validacion">
+      <div class="section-heading"><p class="eyebrow">06 · PRUEBAS</p><h2>Tabla de validación de instrucciones y casos borde</h2></div>
+      <p class="section-intro">Los vectores de abajo son una matriz reproducible propuesta con <code>$t0=5</code> y <code>$t1=7</code> como precarga del banco de registros. Las máquinas se codifican como palabras MIPS de 32 bits. «Esperado» es el resultado calculado para esa fixture; «observado» permanece pendiente hasta ejecutar ModelSim y registrar las señales reales.</p>
+      <div class="filter-panel">
+        <div class="filter-field"><label for="formatFilter">Formato</label><select id="formatFilter"><option value="all">Todos</option><option value="R">R</option><option value="I">I</option><option value="J">J</option></select></div>
+        <div class="filter-field"><label for="caseFilter">Tipo de prueba</label><select id="caseFilter"><option value="all">Todas</option><option value="base">Instrucciones obligatorias</option><option value="edge">Casos borde</option></select></div>
+        <div class="filter-field"><label for="verifyFilter">Verificación</label><select id="verifyFilter"><option value="all">Todos los estados</option><option value="pending">Pendiente</option><option value="PASS">PASS</option><option value="FAIL">FAIL</option></select></div>
+        <div class="filter-field filter-search"><label for="testSearch">Buscar instrucción / dato</label><input id="testSearch" type="search" placeholder="Ej. beq, 0x8001, $zero"></div>
+      </div>
+      <p class="table-count" id="testCount" aria-live="polite"></p>
+      <div class="table-wrap"><table id="validationTable">
+        <thead><tr>
+          <th>Instrucción en ensamblador</th><th>Código máquina de 32 bits</th><th>PC y estado inicial</th>
+          <th>Señales de control esperadas</th><th>Valores observados</th><th>Resultado final esperado</th><th>Verificación</th>
+        </tr></thead><tbody></tbody>
+      </table></div>
+      <p class="footnote">Estado actual: no se han aportado capturas ni una ejecución integral verificable. No se muestran PASS/FAIL ficticios. Cambia el estado en <code>js/report.js</code> solamente después de cotejar la forma de onda y el estado final.</p>
+    </section>
+
+    <section class="section-shell" id="evidencias">
+      <div class="section-heading"><p class="eyebrow">07 · EVIDENCIA</p><h2>Evidencias de simulación · formas de onda explicadas</h2></div>
+      <div class="evidence-grid">
+        <article class="evidence-card"><h3>Recorrido completo · formato R</h3><figure class="media-frame zoomable" tabindex="0" role="button" aria-label="Ampliar evidencia de formato R" data-zoom><img src="assets/placeholder.svg" alt="Captura ModelSim para formato R pendiente"><figcaption>Captura ModelSim — formato R pendiente.</figcaption></figure><p><strong>Señales a explicar:</strong> clk, reset, PC, instrucción, rs/rt/rd, lectura de registros, ALUControl, resultado y write-back.</p><p><strong>Comparación:</strong> esperado vs. obtenido por registrar.</p></article>
+        <article class="evidence-card"><h3>Recorrido completo · formato I</h3><figure class="media-frame zoomable" tabindex="0" role="button" aria-label="Ampliar evidencia de formato I" data-zoom><img src="assets/placeholder.svg" alt="Captura ModelSim para formato I pendiente"><figcaption>Captura ModelSim — formato I pendiente.</figcaption></figure><p><strong>Señales a explicar:</strong> inmediato de entrada/extendido, ExtMode, ALUSrc, MemRead/MemWrite, dirección, dato y registro destino.</p><p><strong>Comparación:</strong> esperado vs. obtenido por registrar.</p></article>
+        <article class="evidence-card"><h3>Recorrido completo · formato J</h3><figure class="media-frame zoomable" tabindex="0" role="button" aria-label="Ampliar evidencia de formato J" data-zoom><img src="assets/placeholder.svg" alt="Captura ModelSim para formato J pendiente"><figcaption>Captura ModelSim — formato J pendiente.</figcaption></figure><p><strong>Señales a explicar:</strong> PC+4, jump, índice de 26 bits, destino concatenado y PC siguiente.</p><p><strong>Comparación:</strong> destino esperado vs. observado por registrar.</p></article>
+      </div>
+    </section>
+
+    <section class="section-shell" id="reproduccion">
+      <div class="section-heading"><p class="eyebrow">08 · REPRODUCIBILIDAD</p><h2>Guía de reproducción técnica</h2></div>
+      <div class="cards-grid">
+        <article class="info-card"><h3>Herramienta</h3><p>ModelSim / Questa Simulator. Registrar fabricante, edición y versión exacta utilizada en el laboratorio: <strong>[pendiente de confirmar]</strong>.</p></article>
+        <article class="info-card"><h3>Dependencias</h3><p>Fuentes Verilog del datapath, <code>jump_branch_logic.v</code>, <code>programa_rij.hex</code> y testbench con precarga/assertions. El repositorio consultado aún no incluye los dos primeros artefactos señalados.</p></article>
+        <article class="info-card"><h3>Estado inicial</h3><p>Aplicar reset para PC=0; precargar explícitamente <code>$t0=5</code>, <code>$t1=7</code> y RAM[1]=0 según la matriz de pruebas; documentar el archivo HEX y los ciclos de reloj.</p></article>
+      </div>
+      <div class="prose-panel">
+        <h3>Pasos de reproducción</h3>
+        <ol>
+          <li>Clonar el repositorio: <code>git clone https://github.com/Arquitectura-de-Computarodras/PROYECTO_Arqui.git</code></li>
+          <li>Entrar a la carpeta: <code>cd PROYECTO_Arqui</code>.</li>
+          <li>Agregar los fuentes pendientes <code>jump_branch_logic.v</code> y <code>programa_rij.hex</code>; editar la precarga inicial del testbench y verificar que los archivos de memoria estén en el directorio de trabajo de ModelSim.</li>
+          <li>Compilar los módulos Verilog y el testbench en orden de dependencia con <code>vlog pc.v pc_add4.v instruction_memory.v data_memory.v sign_extender.v mux2.v Mux3.v BancoRegistros.v ALU.v ALUControl.v control_unit.v jump_branch_logic.v MIPS_M.v tb_flujo_rij.v</code>.</li>
+          <li>Iniciar <code>vsim work.tb_flujo_rij</code>, añadir señales con <code>add wave -r sim:/tb_flujo_rij/dut/*</code> y ejecutar <code>run -all</code>.</li>
+          <li>Capturar las formas de onda R, I y J; registrar para cada caso el estado inicial, valores observados y PC final. Solo entonces cambiar su verificación a PASS o FAIL.</li>
+        </ol>
+        <p class="footnote">Los comandos son una guía reproducible condicionada a la incorporación de los módulos/archivos faltantes y a completar el testbench. La sintaxis exacta de compilación puede ajustarse a la versión instalada.</p>
+      </div>
+      <h3 class="subheading">Estructura relevante del repositorio</h3>
+      <pre class="file-tree"><code>PROYECTO_Arqui/
+├── ALU.v · ALUControl.v · BancoRegistros.v
+├── MIPS_M.v · control_unit.v
+├── instruction_memory.v · data_memory.v
+├── pc.v · pc_add4.v · sign_extender.v
+├── mux2.v · Mux3.v
+├── tb_ALU.v · tb_ALUControl.v · tb_BancoRegistros.v
+├── tb_Mux3.v · tb_flujo_rij.v
+├── jump_branch_logic.v       [pendiente]
+├── programa_rij.hex          [pendiente]
+└── web/                      [sitio del reporte]</code></pre>
+    </section>
+
+    <section class="section-shell" id="problemas">
+      <div class="section-heading"><p class="eyebrow">09 · BITÁCORA</p><h2>Problemas y soluciones</h2></div>
+      <div class="table-wrap"><table><thead><tr><th>Incidencia detectada</th><th>Diagnóstico / evidencia</th><th>Acción requerida o solución</th><th>Estado</th></tr></thead><tbody>
+        <tr><td>Falta <code>jump_branch_logic</code></td><td>Está instanciado en <code>MIPS_M.v</code>, pero no se encontró su definición en la raíz del repositorio.</td><td>Incorporar el módulo, revisar branch_taken y concatenación de jump; ejecutar pruebas dirigidas.</td><td><span class="pill pending">Pendiente</span></td></tr>
+        <tr><td>Archivo de programa ausente</td><td>La ROM declara <code>programa_rij.hex</code> como INIT_FILE y el archivo no aparece en la raíz.</td><td>Agregar HEX de 13 instrucciones y documentar su correspondencia con la matriz.</td><td><span class="pill pending">Pendiente</span></td></tr>
+        <tr><td>Registros sin precarga</td><td><code>BancoRegistros.v</code> no inicializa los registros generales; solo fuerza lectura de $zero a cero.</td><td>Preload determinista desde testbench o archivo de inicialización y registrar la fixture.</td><td><span class="pill pending">Pendiente</span></td></tr>
+        <tr><td>Testbench integral limitado</td><td><code>tb_flujo_rij.v</code> muestra PC, instrucción y ALU_Result, pero no compara memoria, registros ni PC destino con assertions.</td><td>Añadir chequeos automáticos y señales internas a la colección de ondas.</td><td><span class="pill pending">Pendiente</span></td></tr>
+        <tr><td>Versión y capturas no documentadas</td><td>No se aportó versión de ModelSim ni evidencia de waveform.</td><td>Registrar versión y adjuntar capturas explicadas de R, I y J.</td><td><span class="pill pending">Pendiente</span></td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="section-shell" id="conclusiones">
+      <div class="section-heading"><p class="eyebrow">10 · REFLEXIÓN</p><h2>Conclusiones individuales</h2></div>
+      <div class="cards-grid">
+        <article class="info-card"><h3>Naomi Manzo Hernández</h3><p>[Insertar conclusión individual, firmada y alineada con la contribución real.]</p><p class="signature">Firma: __________________________</p></article>
+        <article class="info-card"><h3>[Integrante 2]</h3><p>[Insertar conclusión individual, firmada y alineada con la contribución real.]</p><p class="signature">Firma: __________________________</p></article>
+        <article class="info-card"><h3>[Integrante 3]</h3><p>[Insertar conclusión individual, firmada y alineada con la contribución real.]</p><p class="signature">Firma: __________________________</p></article>
+      </div>
+    </section>
+
+    <section class="section-shell" id="ia-referencias">
+      <div class="section-heading"><p class="eyebrow">11 · TRANSPARENCIA Y FUENTES</p><h2>Declaración de uso de IA y referencias</h2></div>
+      <div class="prose-panel">
+        <h3>Declaración de uso de IA</h3>
+        <p>Se utilizó ChatGPT como apoyo para organizar la estructura del reporte web, redactar explicaciones técnicas iniciales a partir de los módulos Verilog disponibles, preparar la matriz de codificación de instrucciones y proponer casos borde. La IA no implementó ni verificó el circuito físico/digital, no ejecutó ModelSim y no generó resultados observados. Los valores de la tabla están marcados como esperados para una fixture explícita; el equipo debe cotejarlos contra la simulación, corregir cualquier discrepancia y asumir la autoría final.</p>
+        <h3>Bibliografía base</h3>
+        <p class="muted">La imagen del libro mencionada en el encargo no se recibió en esta conversación. Insertar la portada o página bibliográfica y completar autor, título, edición, editorial, año y páginas consultadas.</p>
+        <figure class="media-frame zoomable" tabindex="0" role="button" aria-label="Ampliar imagen bibliográfica" data-zoom><img src="assets/placeholder.svg" alt="Espacio reservado para imagen del libro"><figcaption>Imagen bibliográfica base — pendiente de adjuntar.</figcaption></figure>
+        <p>Referencia complementaria: Patterson, D. A., y Hennessy, J. L. <em>Computer Organization and Design: The Hardware/Software Interface</em>. Completar edición, editorial y año conforme al ejemplar efectivamente consultado.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Arquitectura de Computadoras — Informática 2026B</p>
+    <a href="https://github.com/Arquitectura-de-Computarodras/PROYECTO_Arqui" target="_blank" rel="noreferrer">Código fuente del proyecto ↗</a>
+    <span>Documento técnico estático · actualización por commit</span>
+  </footer>
+
+  <dialog id="imageDialog" class="image-dialog" aria-label="Vista ampliada">
+    <button class="dialog-close" type="button" aria-label="Cerrar imagen">Cerrar ✕</button>
+    <img id="dialogImage" alt="">
+    <p id="dialogCaption"></p>
+  </dialog>
+</body>
+</html>
